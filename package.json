@@ -1,0 +1,24 @@
+{
+  "name": "reto-flujo-compra-demoblaze",
+  "version": "1.0.0",
+  "description": "Suite E2E del flujo crítico de compra de Demoblaze con Playwright, Page Object Model y reportes Allure",
+  "private": true,
+  "scripts": {
+    "pretest": "node -e \"require('fs').rmSync('allure-results',{recursive:true,force:true})\"",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed --workers=1",
+    "test:critico": "playwright test --grep @critico",
+    "test:negativos": "playwright test --grep @negativo",
+    "test:registro:100": "npm run pretest && playwright test --grep @registro --repeat-each=100 --workers=2",
+    "allure:generate": "allure generate ./allure-results --clean",
+    "allure:open": "allure open ./allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.66.1",
+    "allure": "^3.34.1",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0"
+  }
+}
